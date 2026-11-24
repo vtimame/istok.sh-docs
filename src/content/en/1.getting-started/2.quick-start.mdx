@@ -30,7 +30,7 @@ istok version
 
 The script detects your system, downloads the matching release, checks it against the release's SHA-256 checksums and puts `istok` in `~/.local/bin`. It does not need `sudo`. If your shell cannot find `istok`, that directory is not on your `PATH`.
 
-Releases exist for Linux (x86-64, ARM64) and macOS (Intel, Apple Silicon). Windows is not supported yet.
+Releases exist for Linux (x86-64, ARM64) and macOS (Intel, Apple Silicon). Windows is not supported natively yet: on Windows, install the Linux build inside WSL and run your agent there too.
 
 To install elsewhere or a specific release, pass options after `sh -s --`:
 
