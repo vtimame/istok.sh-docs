@@ -77,11 +77,11 @@ A rule is a short context record with a kind: `note`, `decision`, `constraint` o
 
 Knowledge is for material too long to send with every task: how the refund flow works, why orders use UUIDv7, how to rotate keys. Each run gets only the titles and summaries of current items, and the agent reads a full item when the task needs it.
 
-The usual way to create it is at the end of an investigation (this needs `--tools full`):
+The usual way to create it is at the end of an investigation. On the default server the agent saves it with `knowledge_save`: it checks the facts against the code, says what it checked in a review note, and the item becomes current at once. The same tool replaces an item that is out of date.
 
-<Prompt>Write up what you learned about the refund flow as a knowledge draft, with this task as the source.</Prompt>
+<Prompt>Save what you learned about the refund flow as project knowledge, with this task as the source.</Prompt>
 
-A new item is a **draft**. Agents rely on it only after you review it and promote it to **current**:
+If you want to read every item before agents rely on it, ask for a draft instead (this needs `--tools full`). A **draft** is something agents rely on only after you review it and promote it to **current**:
 
 ```sh
 istok knowledge show ID
