@@ -147,7 +147,7 @@ If it keeps happening, replace the short block from the quick start with this lo
 
 Istok is the preferred source of durable project state for non-trivial work in repositories registered with Istok.
 
-Use Istok MCP tools as the primary interface for project state, tasks, context, runs, validation, and repository retrieval. Fall back to the Istok CLI only when MCP is unavailable or does not expose an operation, and prefer structured output.
+Use Istok MCP tools as the primary interface for project state, tasks, context, knowledge, runs and validation. Fall back to the Istok CLI only when MCP is unavailable or does not expose an operation, and prefer structured output.
 
 ### Before non-trivial work
 
@@ -177,9 +177,7 @@ Distill knowledge as a draft with provenance, verify it against current code, re
 
 Never write Istok-managed content into the project root. Do not copy active task state into TODO files, plans, or status documents unless the user asks.
 
-### Retrieval and completion
-
-Prefer Istok search and graph tools to locate code, but verify details against the current source before changing it.
+### Completion
 
 Never claim validation passed unless it ran successfully. If some validation could not be performed, say so instead of presenting the work as fully verified. Keep Istok in sync with the work so the user does not have to.
 ```

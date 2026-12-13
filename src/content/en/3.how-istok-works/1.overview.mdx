@@ -7,7 +7,7 @@ This page explains the few ideas behind Istok: where it keeps things, how it sep
 
 ## Projects
 
-A project is the box Istok keeps everything in for one repository: tasks, runs, checks, saved context, knowledge and the code index. Everything belongs to the project, not to a conversation or to a particular agent, so a new session or a different agent can pick up where the last one stopped.
+A project is the box Istok keeps everything in for one repository: tasks, runs, checks, saved context and knowledge. Everything belongs to the project, not to a conversation or to a particular agent, so a new session or a different agent can pick up where the last one stopped.
 
 You register a repository once, usually by asking your agent ("Register this project in Istok") or with `istok init`. Registering a directory that is already a project returns the existing one.
 
@@ -18,7 +18,6 @@ Istok writes nothing into your repository. All state is local:
 ```text
 <data-home>/istok/
 ├── istok.db      projects, tasks, runs, context, knowledge (SQLite)
-├── indexes/      code index, one directory per project
 ├── artifacts/    files recorded by runs
 └── sync/         this device's hub membership and sync key, if you sync
 ```
@@ -74,14 +73,12 @@ When an agent starts a task, Istok assembles a context snapshot for the run:
 ```text
 always records + records named by ID + best-matching ranked records
         +
-code retrieved for this task from the local index
-        +
 knowledge briefing: titles and summaries of current knowledge
         ↓
 context snapshot  →  stored with the run
 ```
 
-The snapshot is fixed: if a rule changes mid-run, that run keeps what it started with. It is also bounded, so the agent's context window does not fill with unrelated material: 16 KiB and 12 records for saved context, 32 KiB for code, plus a briefing of up to 20 knowledge items. `always` records go in first. If required records do not fit, starting the task fails and names them rather than silently dropping your rules.
+The snapshot is fixed: if a rule changes mid-run, that run keeps what it started with. It is also bounded, so the agent's context window does not fill with unrelated material: 16 KiB and 12 records for saved context, plus a briefing of up to 20 knowledge items. `always` records go in first. If required records do not fit, starting the task fails and names them rather than silently dropping your rules.
 
 Because agents treat knowledge as current truth, writing it and accepting it are separate steps:
 

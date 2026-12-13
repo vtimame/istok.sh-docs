@@ -99,7 +99,7 @@ For example, Antigravity CLI reads the same `mcpServers` JSON as Cursor from `~/
 </Tab>
 </Tabs>
 
-The server lists the core workflow tools. Add `--tools full` to the `istok mcp` command if you want every tool, including step-by-step knowledge review and the code graph.
+The server lists the core workflow tools. Add `--tools full` to the `istok mcp` command if you want every tool, including step-by-step knowledge review.
 
 ## 3. Add the hooks
 
@@ -177,7 +177,7 @@ An open agent session keeps running the old `istok mcp` process, so start a new 
 
 With the plugin, run `/plugin uninstall istok@istok` in Claude Code instead of steps 1 and 2; it removes the plugin's copy of `istok` too.
 
-Your data stays where it is: `~/.local/share/istok` on Linux (or `$XDG_DATA_HOME/istok`), `~/Library/Application Support/istok` on macOS. It holds the database, the code indexes, run artifacts and, if you sync, this device's sync key. Deleting it removes all projects, tasks, runs and knowledge on this machine and cannot be undone. Your repositories are not affected.
+Your data stays where it is: `~/.local/share/istok` on Linux (or `$XDG_DATA_HOME/istok`), `~/Library/Application Support/istok` on macOS. It holds the database, run artifacts and, if you sync, this device's sync key. Deleting it removes all projects, tasks, runs and knowledge on this machine and cannot be undone. Your repositories are not affected.
 
 ## Next
 
